@@ -1,0 +1,14 @@
+<Group name="@groupTrack" x="0" y="0" width="240" height="240">
+    <PartDraw x="0" y="0" width="240" height="240">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <Arc centerX="@cx" centerY="@cy" width="436" height="436" startAngle="@start" endAngle="@end">
+            <Stroke color="#CD031B2A" thickness="38" cap="ROUND" />
+        </Arc>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="240" height="240">
+        <Arc centerX="@cx" centerY="@cy" width="436" height="436" startAngle="@from" endAngle="@to" direction="@sweep">
+            <Stroke color="#527684" thickness="8" cap="ROUND" />
+        </Arc>
+        <!-- progress -->
+    </PartDraw>
+</Group>

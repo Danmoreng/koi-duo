@@ -1,0 +1,15 @@
+<Group name="@group" x="0" y="0" width="240" height="240">
+    <!-- bars -->
+    <!-- icon -->
+    <PartText x="0" y="0" width="240" height="240">
+        <TextCircular centerX="@cx" centerY="@cy" width="436" height="436" direction="@reading"
+                      startAngle="@textFrom" endAngle="@textTo" align="@align" verticalAlign="CENTER"
+                      isAutoSize="TRUE" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="@fontSize" weight="MEDIUM" color="#FFFAE9">
+                <Shadow color="#B0031824" offsetX="0" offsetY="1" radius="2">
+                    <!-- value -->
+                </Shadow>
+            </Font>
+        </TextCircular>
+    </PartText>
+</Group>

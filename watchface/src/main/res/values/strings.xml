@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Koi Duo</string>
+    <string name="clock_style">Clock style</string>
+    <string name="digital_date">Digital with date</string>
+    <string name="analog">Analog</string>
+    <string name="upper_left">Top left</string>
+    <string name="lower_right">Bottom right</string>
+    <string name="upper_right">Top right</string>
+    <string name="lower_left">Bottom left</string>
+    <string name="digital_arcs">Edge bars (digital)</string>
+    <string name="distance_unit">Add “km” at bottom right</string>
+</resources>

@@ -1,0 +1,10 @@
+<Group name="@groupIcon" x="@x" y="@y" width="@size" height="@size">
+    <PartDraw x="0" y="0" width="@size" height="@size">
+        <Rectangle x="0" y="0" width="@size" height="@size">
+            <Fill color="#FFDB94" />
+        </Rectangle>
+    </PartDraw>
+    <PartImage x="0" y="0" width="@size" height="@size" renderMode="MASK">
+        <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+    </PartImage>
+</Group>

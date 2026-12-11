@@ -1,0 +1,30 @@
+<Complication type="SHORT_TEXT">
+    <PartImage x="0" y="0" width="88" height="88">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <Image resource="ripple" />
+    </PartImage>
+    <Condition>
+        <Expressions>
+            <Expression name="hasTitle">textLength([COMPLICATION.TITLE]) &gt; 0</Expression>
+        </Expressions>
+        <Compare expression="hasTitle">
+            <PartText x="12" y="16" width="64" height="25">
+                <Text align="CENTER" maxLines="1" isAutoSize="TRUE" ellipsis="TRUE">
+                    <Font family="SYNC_TO_DEVICE" size="16" weight="MEDIUM" color="#FFDB94">
+                        <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Compare>
+        <Default>
+            <!-- icon -->
+        </Default>
+    </Condition>
+    <PartText x="9" y="38" width="70" height="34">
+        <Text align="CENTER" maxLines="1" isAutoSize="TRUE" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="24" weight="MEDIUM" color="#FFFAE9">
+                <!-- value -->
+            </Font>
+        </Text>
+    </PartText>
+</Complication>

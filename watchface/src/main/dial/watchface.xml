@@ -1,0 +1,79 @@
+<WatchFace width="480" height="480">
+    <UserConfigurations>
+        <ListConfiguration id="clock" displayName="clock_style" defaultValue="digital">
+            <ListOption id="digital" displayName="digital_date" icon="digital_icon" complicationSlotIds="1 2 3 4" />
+            <ListOption id="analog" displayName="analog" icon="analog_icon" complicationSlotIds="5 6 7 8" />
+        </ListConfiguration>
+        <BooleanConfiguration id="arcs" displayName="digital_arcs" defaultValue="TRUE" />
+        <BooleanConfiguration id="km" displayName="distance_unit" defaultValue="TRUE" />
+    </UserConfigurations>
+
+    <Scene backgroundColor="#000000">
+        <Group name="Pond" x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartImage x="0" y="0" width="480" height="480">
+                <Image resource="water" />
+            </PartImage>
+
+            <!-- Give Wear OS a full second to interpolate each arc. Updating the target
+                 on every fractional tick would keep restarting the interpolation. -->
+            <Group name="Kohaku" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+                <Transform target="angle" value="([SECOND] * 12 + 5 * sin(rad([SECOND] * 36))) % 360">
+                    <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE" fps="30" />
+                </Transform>
+                <PartAnimatedImage x="84" y="14" width="308" height="176">
+                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                    <!-- sequence:kohaku -->
+                    <Thumbnail resource="kohaku000" />
+                </PartAnimatedImage>
+            </Group>
+            <Group name="Ki Utsuri" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+                <Transform target="angle" value="(180 + [SECOND] * 12 - 6 * sin(rad([SECOND] * 24))) % 360">
+                    <Animation duration="1" interpolation="LINEAR" angleDirection="CLOCKWISE" fps="30" />
+                </Transform>
+                <PartAnimatedImage x="84" y="14" width="308" height="176">
+                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                    <!-- sequence:utsuri -->
+                    <Thumbnail resource="utsuri000" />
+                </PartAnimatedImage>
+            </Group>
+        </Group>
+
+        <!-- Draw in front of the fish and behind the clock hands. -->
+        <!-- slots -->
+
+        <ListConfiguration id="clock">
+            <ListOption id="digital">
+              <Group name="Digital" x="0" y="0" width="480" height="480">
+                <DigitalClock x="0" y="0" width="480" height="480">
+                    <TimeText x="72" y="163" width="336" height="120" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="88.4" weight="MEDIUM" color="#FFFAE9" />
+                    </TimeText>
+                </DigitalClock>
+                <PartText x="100" y="266" width="280" height="42">
+                    <Text align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="23" weight="MEDIUM" color="#FFDB94">
+                            <Template>%s  ·  %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[MONTH_S]" /><Parameter expression="[DAY]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+              </Group>
+            </ListOption>
+            <ListOption id="analog">
+              <Group name="Analog" x="0" y="0" width="480" height="480">
+                <PartImage x="0" y="0" width="480" height="480">
+                    <Variant mode="AMBIENT" target="alpha" value="120" />
+                    <Image resource="indices" />
+                </PartImage>
+                <AnalogClock x="0" y="0" width="480" height="480">
+                    <HourHand resource="hours" x="224" y="108" width="32" height="160" pivotX="0.5" pivotY="0.825" />
+                    <MinuteHand resource="minutes" x="226" y="33" width="28" height="230" pivotX="0.5" pivotY="0.9" />
+                </AnalogClock>
+                <PartImage x="227" y="227" width="26" height="26">
+                    <Image resource="pin" />
+                </PartImage>
+              </Group>
+            </ListOption>
+        </ListConfiguration>
+    </Scene>
+</WatchFace>
